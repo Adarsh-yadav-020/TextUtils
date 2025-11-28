@@ -1,4 +1,3 @@
-
 from django.http import HttpResponse
 from django.shortcuts import render
 
@@ -65,7 +64,6 @@ def analyze(request):
     if(removepunc != "on" and fullcaps != "on" and newlineremover != "on" and extra_space_remover != "on"):
         return HttpResponse("Error")
 
-
     return render(request, 'analyze.html', params)
 
 
@@ -74,4 +72,20 @@ def analyze(request):
 def about(request):
     return render(request, 'about.html')
 
+
+
+
+
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get('name', '')
+        email = request.POST.get('email','')
+        phone = request.POST.get('phone', '')
+        desc = request.POST.get('desc', '')
+        #contact = Contact(name= name, email= email, phone= phone, desc= desc)
+        #contact.save()
+        #thank = True
+        #return render(request, 'contact.html', {'thank': thank})
+
+    return render(request, 'Contact.html')
 
